@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fix My Manager — Great Manager Institute</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #fafaf7;
+    --cream: #f5f3ee;
+    --red: #c8382a;
+    --red-light: #fdf0ee;
+    --muted: #6b6860;
+    --border: #e2e0da;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    background: rgba(250,250,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.1rem;
+    color: var(--black);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-cta {
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--red); transform: scale(1.02); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: var(--white);
+    z-index: 0;
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 60vw;
+    height: 60vw;
+    background: radial-gradient(ellipse, rgba(200,56,42,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -5%;
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(ellipse, rgba(200,56,42,0.04) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: 820px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--red);
+  }
+
+  .hero-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--red);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.35s forwards;
+  }
+
+  .hero-stat {
+    display: inline-block;
+    background: var(--red-light);
+    border: 0.5px solid rgba(200,56,42,0.2);
+    border-radius: 0.5rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    color: var(--red);
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.45s forwards;
+  }
+  .hero-stat strong { font-weight: 500; }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.55s forwards;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 3rem;
+    font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #a82d21; transform: translateY(-1px); }
+
+  .btn-ghost {
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--black); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem; left: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s forwards;
+  }
+  .scroll-line {
+    width: 32px; height: 1px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--muted);
+    animation: scrollLine 2s 1.5s ease-in-out infinite;
+  }
+
+  /* TRUST BAR */
+  .trust {
+    padding: 1.5rem 2.5rem;
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    background: var(--cream);
+  }
+  .trust-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .trust-items {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .trust-item {
+    font-size: 0.85rem;
+    color: var(--black);
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .trust-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--red);
+    flex-shrink: 0;
+  }
+
+  /* PROBLEM */
+  .section { padding: 6rem 2.5rem; }
+  .section-inner { max-width: 1080px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 0.5px;
+    background: var(--muted);
+  }
+
+  .section-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--red); }
+
+  .section-body {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+    border-radius: 1rem;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+  .problem-card {
+    background: var(--white);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .problem-card:hover { background: var(--cream); }
+  .problem-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2.5rem;
+    color: rgba(200,56,42,0.15);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+  .problem-text {
+    font-size: 0.95rem;
+    color: var(--black);
+    line-height: 1.6;
+  }
+  .problem-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  /* HOW IT WORKS */
+  .how-bg { background: var(--black); color: var(--white); }
+  .how-bg .section-label { color: rgba(255,255,255,0.4); }
+  .how-bg .section-label::before { background: rgba(255,255,255,0.3); }
+  .how-bg .section-title { color: var(--white); }
+  .how-bg .section-body { color: rgba(255,255,255,0.5); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 2rem;
+    left: calc(16.66% + 1rem);
+    right: calc(16.66% + 1rem);
+    height: 0.5px;
+    background: rgba(255,255,255,0.1);
+  }
+  .step {
+    padding: 0 2rem 0 0;
+    position: relative;
+  }
+  .step:last-child { padding-right: 0; }
+  .step-num {
+    width: 4rem; height: 4rem;
+    border-radius: 50%;
+    border: 0.5px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    background: rgba(255,255,255,0.03);
+    position: relative; z-index: 1;
+  }
+  .step:first-child .step-num { border-color: var(--red); color: var(--red); }
+  .step-title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+  .step-desc {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+  }
+
+  /* PLAYBOOK PREVIEW */
+  .playbook-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .playbook-list {
+    list-style: none;
+    margin-top: 2rem;
+  }
+  .playbook-list li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.1rem 0;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 0.93rem;
+    color: var(--black);
+    line-height: 1.5;
+  }
+  .playbook-list li:last-child { border-bottom: none; }
+  .check {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--red-light);
+    border: 0.5px solid rgba(200,56,42,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 0.65rem;
+    color: var(--red);
+  }
+
+  .playbook-card {
+    background: var(--black);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .playbook-card::before {
+    content: '';
+    position: absolute;
+    top: -30%; right: -20%;
+    width: 200px; height: 200px;
+    background: radial-gradient(ellipse, rgba(200,56,42,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .playbook-card-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 1.25rem;
+  }
+  .playbook-card-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+    position: relative; z-index: 1;
+  }
+  .playbook-card-sub {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    position: relative; z-index: 1;
+  }
+  .playbook-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--red);
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.78rem;
+    font-weight: 400;
+    position: relative; z-index: 1;
+  }
+
+  /* FORM SECTION */
+  .form-section { background: var(--cream); }
+  .form-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .form-box {
+    background: var(--white);
+    border-radius: 1.25rem;
+    padding: 2.5rem;
+    border: 0.5px solid var(--border);
+  }
+  .form-box h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .form-box p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.75rem;
+    line-height: 1.6;
+  }
+  .form-group { margin-bottom: 1.1rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+  }
+  .form-group input, .form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 0.5px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--black);
+    outline: none;
+    transition: border-color 0.15s;
+    resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--red);
+    background: var(--white);
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: #bbb; }
+  .form-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+  .submit-btn {
+    width: 100%;
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 1rem;
+    border-radius: 0.6rem;
+    font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    cursor: pointer;
+    margin-top: 1.25rem;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.01em;
+  }
+  .submit-btn:hover { background: #a82d21; transform: translateY(-1px); }
+
+  .form-side-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .form-side-title em { font-style: italic; color: var(--red); }
+
+  .what-happens {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .wh-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .wh-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .wh-text { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+  .wh-text strong { color: var(--black); font-weight: 500; }
+
+  /* TESTIMONIALS */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+  .testi {
+    background: var(--cream);
+    border-radius: 1rem;
+    padding: 1.75rem;
+    border: 0.5px solid var(--border);
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .testi:hover { transform: translateY(-2px); border-color: rgba(200,56,42,0.25); }
+  .testi-quote {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--black);
+    margin-bottom: 1.25rem;
+    font-style: italic;
+  }
+  .testi-author {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .testi-author strong { color: var(--black); font-weight: 500; display: block; margin-bottom: 0.15rem; }
+
+  /* MANAGER CTA */
+  .manager-cta {
+    background: var(--black);
+    color: var(--white);
+    border-radius: 1.5rem;
+    padding: 3.5rem;
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+  .manager-cta::before {
+    content: '';
+    position: absolute;
+    top: -40%; right: -10%;
+    width: 300px; height: 300px;
+    background: radial-gradient(ellipse, rgba(200,56,42,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .manager-cta-text h3 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+    position: relative; z-index: 1;
+  }
+  .manager-cta-text p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.5);
+    max-width: 400px;
+    line-height: 1.6;
+    position: relative; z-index: 1;
+  }
+  .btn-white {
+    background: var(--white);
+    color: var(--black);
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 3rem;
+    font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    position: relative; z-index: 1;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-white:hover { background: var(--cream); transform: scale(1.02); }
+
+  /* FOOTER */
+  footer {
+    padding: 2.5rem;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1rem;
+    color: var(--black);
+    text-decoration: none;
+  }
+  .footer-logo span { color: var(--red); }
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .footer-links a {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .footer-links a:hover { color: var(--black); }
+
+  /* SUCCESS STATE */
+  .success-state {
+    display: none;
+    text-align: center;
+    padding: 2rem 0;
+  }
+  .success-icon {
+    width: 56px; height: 56px;
+    background: var(--red-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    font-size: 1.4rem;
+  }
+  .success-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .success-sub {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+  .share-card {
+    background: var(--black);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin: 1.25rem auto;
+    max-width: 320px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .share-card::before {
+    content: '';
+    position: absolute;
+    top: -30%; right: -20%;
+    width: 120px; height: 120px;
+    background: radial-gradient(ellipse, rgba(200,56,42,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .share-card-text {
+    font-family: 'Instrument Serif', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+    position: relative; z-index: 1;
+  }
+  .share-card-sub {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+    position: relative; z-index: 1;
+  }
+  .share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #0077b5;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.25rem;
+    border-radius: 2rem;
+    font-size: 0.82rem;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: opacity 0.2s;
+  }
+  .share-btn:hover { opacity: 0.85; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollLine {
+    0% { left: -100%; }
+    50% { left: 0%; }
+    100% { left: 100%; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .hero { padding: 7rem 1.25rem 3rem; }
+    .section { padding: 4rem 1.25rem; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .steps::before { display: none; }
+    .step { padding: 0 0 2rem; }
+    .playbook-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .manager-cta { padding: 2rem; }
+    .trust { padding: 1rem 1.25rem; }
+    .footer { padding: 1.5rem 1.25rem; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Fix My <span>Manager</span></a>
+  <a href="#nominate" class="nav-cta">Nominate My Manager</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <h1 class="hero-title">
+      Your manager isn't bad.<br>
+      They were just never<br>
+      <em>taught to be great.</em>
+    </h1>
+    <p class="hero-sub">
+      Nominate your manager and we'll send them a free Great Manager Playbook —
+      built from years of research across 500+ Indian organizations.
+      No call-out. Just a quiet act of helping someone become better.
+    </p>
+    <div class="hero-stat">
+      <strong>6 in 10 employees</strong> have never had a manager who truly invested in their growth.
+    </div>
+    <div class="hero-actions">
+      <a href="#nominate" class="btn-primary">Nominate My Manager — Free</a>
+      <a href="#how" class="btn-ghost">See how it works →</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <span class="trust-label">Trusted by</span>
+  <div class="trust-items">
+    <span class="trust-item"><span class="trust-dot"></span>500+ organizations across India</span>
+    <span class="trust-item"><span class="trust-dot"></span>Sister initiative of Great Place to Work</span>
+    <span class="trust-item"><span class="trust-dot"></span>10,000+ managers trained</span>
+    <span class="trust-item"><span class="trust-dot"></span>Free. No catch.</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label reveal">The real problem</div>
+    <h2 class="section-title reveal">Most managers were promoted<br>for the wrong reason.</h2>
+    <p class="section-body reveal">They were great at their job. Then handed a team — with no playbook. No training. No support. What followed wasn't their failure. It was a system failure.</p>
+
+    <div class="problem-grid reveal">
+      <div class="problem-card">
+        <div class="problem-num">62%</div>
+        <div class="problem-text">of employees are not satisfied with their manager</div>
+        <div class="problem-sub">Gartner, 2024</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">1 in 4</div>
+        <div class="problem-text">managers would prefer not to be people managers at all</div>
+        <div class="problem-sub">HBR, 2026</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">78%</div>
+        <div class="problem-text">of workers who left a toxic workplace cite poor leadership as the primary cause</div>
+        <div class="problem-sub">iHire Survey</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">#1</div>
+        <div class="problem-text">reason employees leave — not the company, not the pay. Their manager.</div>
+        <div class="problem-sub">Consistent across research</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-bg" id="how">
+  <div class="section-inner">
+    <div class="section-label reveal">How it works</div>
+    <h2 class="section-title reveal">Three steps.<br>One manager changed.</h2>
+    <p class="section-body reveal">No drama. No confrontation. Just a free gift that might change how someone leads.</p>
+
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">You nominate</div>
+        <div class="step-desc">Enter your manager's name and work email. Takes 60 seconds. You can stay anonymous or include your name — your choice.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">We send the playbook</div>
+        <div class="step-desc">GMI sends your manager a warm, respectful email with the free Great Manager Playbook. No sales pitch. Pure value.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">You share your card</div>
+        <div class="step-desc">You get a shareable card: "I helped my manager grow." Post it on LinkedIn. Tag them. Start a conversation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYBOOK -->
+<section class="section">
+  <div class="section-inner">
+    <div class="playbook-wrap">
+      <div class="reveal">
+        <div class="section-label">What they'll receive</div>
+        <h2 class="section-title">The Great Manager<br>Playbook.</h2>
+        <p class="section-body">10 research-backed practices used by India's best managers. Built from GMI's work across 500+ organizations.</p>
+        <ul class="playbook-list">
+          <li><span class="check">✓</span>How to give feedback people actually use</li>
+          <li><span class="check">✓</span>The visibility mistake that holds back your best people</li>
+          <li><span class="check">✓</span>Building trust without losing authority</li>
+          <li><span class="check">✓</span>The coaching habit that takes 15 minutes a week</li>
+          <li><span class="check">✓</span>How to have the hard conversation early</li>
+          <li><span class="check">✓</span>Creating a team that doesn't need you present to perform</li>
+          <li><span class="check">✓</span>Recognizing people in the way that actually motivates them</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <div class="playbook-card">
+          <div class="playbook-card-label">Free resource · Great Manager Institute</div>
+          <div class="playbook-card-title">The Great Manager<br>Playbook</div>
+          <div class="playbook-card-sub">10 practices. Research-backed. Built for Indian managers across industries.</div>
+          <div class="playbook-badge">✦ Free · No signup required</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="section form-section" id="nominate">
+  <div class="section-inner">
+    <div class="form-wrap">
+      <div class="reveal">
+        <div class="section-label">Nominate your manager</div>
+        <h2 class="form-side-title">Help them become<br>the manager you <em>deserved.</em></h2>
+        <p class="section-body">It takes 60 seconds. And it might be the most impactful thing you do for your team this year.</p>
+        <div class="what-happens">
+          <div class="wh-item">
+            <div class="wh-icon">→</div>
+            <div class="wh-text"><strong>Your manager receives the playbook</strong> within 24 hours, framed as a gift.</div>
+          </div>
+          <div class="wh-item">
+            <div class="wh-icon">→</div>
+            <div class="wh-text"><strong>You stay anonymous</strong> unless you choose to include your name.</div>
+          </div>
+          <div class="wh-item">
+            <div class="wh-icon">→</div>
+            <div class="wh-text"><strong>You get a shareable card</strong> to post on LinkedIn and inspire others to do the same.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="form-box">
+          <div id="form-content">
+            <h3>Nominate your manager</h3>
+            <p>We'll reach out to them respectfully with a free resource. No sales pressure. No mention of who nominated them unless you choose.</p>
+            <div class="form-group">
+              <label>Your manager's name *</label>
+              <input type="text" id="mgr-name" placeholder="Rahul Sharma" />
+            </div>
+            <div class="form-group">
+              <label>Your manager's work email *</label>
+              <input type="email" id="mgr-email" placeholder="rahul@company.com" />
+            </div>
+            <div class="form-group">
+              <label>Your name (optional — include it to personalize the email)</label>
+              <input type="text" id="your-name" placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label>One thing you wish your manager did differently (optional)</label>
+              <textarea id="feedback" rows="3" placeholder="This helps us personalize the playbook they receive..."></textarea>
+            </div>
+            <div class="form-note">
+              🔒 We'll never share your details. Your manager receives a warm, respectful email — not a complaint.
+            </div>
+            <button class="submit-btn" onclick="handleSubmit()">Send them the playbook →</button>
+          </div>
+
+          <div class="success-state" id="success-state">
+            <div class="success-icon">✦</div>
+            <div class="success-title">Done. Your manager just got something valuable.</div>
+            <div class="success-sub">We've sent them the Great Manager Playbook. You just did something most people only think about.</div>
+            <div class="share-card">
+              <div class="share-card-text">"I helped my manager grow."</div>
+              <div class="share-card-sub">via Great Manager Institute · fixmymanager.in</div>
+            </div>
+            <button class="share-btn" onclick="shareLinkedIn()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              Share on LinkedIn
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label reveal">What changes when managers grow</div>
+    <h2 class="section-title reveal">Real outcomes.<br>Real teams.</h2>
+    <div class="testimonials-grid">
+      <div class="testi reveal">
+        <div class="testi-quote">"After going through GMI's program, our attrition dropped by 22% in 6 months. The shift was visible within weeks."</div>
+        <div class="testi-author"><strong>HR Head</strong>Mid-size IT firm, Pune</div>
+      </div>
+      <div class="testi reveal">
+        <div class="testi-quote">"My team's engagement scores went from the bottom quartile to the top 2 in one year. I didn't change the team — I changed how I managed them."</div>
+        <div class="testi-author"><strong>Engineering Manager</strong>Product Company, Bengaluru</div>
+      </div>
+      <div class="testi reveal">
+        <div class="testi-quote">"I didn't know what I didn't know. GMI showed me the gaps I couldn't see in myself. That's the hardest and most valuable thing."</div>
+        <div class="testi-author"><strong>Senior Manager</strong>BFSI sector, Mumbai</div>
+      </div>
+    </div>
+
+    <div class="manager-cta reveal">
+      <div class="manager-cta-text">
+        <h3>Are you a manager?</h3>
+        <p>If someone nominated you — that's a good sign. It means someone believes you can be even better. Download the playbook directly and take the first step.</p>
+      </div>
+      <a href="#nominate" class="btn-white">Download the Playbook →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Fix My <span>Manager</span></a>
+  <div class="footer-copy">A campaign by Great Manager Institute · Great Place to Work family</div>
+  <div class="footer-links">
+    <a href="#">About GMI</a>
+    <a href="#">Privacy</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit() {
+    const mgrName = document.getElementById('mgr-name').value.trim();
+    const mgrEmail = document.getElementById('mgr-email').value.trim();
+    if (!mgrName || !mgrEmail) {
+      alert('Please enter your manager\'s name and email.');
+      return;
+    }
+    document.getElementById('form-content').style.display = 'none';
+    document.getElementById('success-state').style.display = 'block';
+  }
+
+  // LinkedIn share
+  function shareLinkedIn() {
+    const text = encodeURIComponent('I just nominated my manager to receive a free Great Manager Playbook from Great Manager Institute.\n\nBecause great managers aren\'t born. They\'re built.\n\nIf you\'ve had a manager who changed your trajectory — or wish you had one — this is for you.\n\n👉 fixmymanager.in\n\n#GreatManager #Leadership #GMI');
+    window.open(`https://www.linkedin.com/sharing/share-offsite/?url=https://fixmymanager.in&summary=${text}`, '_blank');
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
